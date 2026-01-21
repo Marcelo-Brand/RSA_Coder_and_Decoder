@@ -3,10 +3,15 @@
 #include <string>
 #include "rsa_math.h"
 #include <fstream>
+#include <sstream>
 
 using namespace std;
 
 long long correct_password(string encoded_private_key);
+void get_public_info(long long& public_key, long long& module);
+void get_encoded_msg(vector<long long>& encoded_msg);
+void rsa_decoder_eq(long long private_key, long long module, vector<long long>& encoded_chars);
+
 
 int main() {
     
@@ -20,11 +25,20 @@ int main() {
         
     string encoded_private_key;
     leitor >> encoded_private_key;
-     
+    
+    leitor.close();
+
     long long private_key = correct_password(encoded_private_key);
     if (private_key == 0) return 1;
 
-    cout << "\nPrivite Key: " << private_key;
+
+    long long public_key, module;
+    get_public_info(public_key, module);
+
+    vector<long long>encoded_msg;
+    get_encoded_msg(encoded_msg);
+
+    rsa_decoder_eq(private_key, module, encoded_msg);
 
     return 0;
 }
@@ -56,16 +70,62 @@ long long correct_password(string encoded_private_key) {
     return private_key;
 }
 
-long long get_public_key() {
+void get_public_info(long long& public_key, long long& module) {
 
-    string msg_dir = "Coded_messenger.txt";
-    ifstream module(msg_dir);
+    string msg_file = "Coded_messenger.txt";
+    ifstream fhand(msg_file);
 
-    if (!module.is_open()) {
-        cout << "Was not possible to find the messeger in: " << msg_dir;
-        return 0;
+    if (!fhand.is_open()) {
+        cout << "Was not possible to find the code in: " << msg_file;
+        return;
     }
 
+    string first_line;
+    if (getline(fhand, first_line)) {
+
+        sscanf(first_line.c_str(), "(Public_key:%lld, module:%lld )", &public_key, &module);
+
+        cout << "Public key: " << public_key << "\n";
+        cout << "Module: " << module << "\n";
+
+    }
     
-    
+    fhand.close();
+}
+
+void get_encoded_msg(vector<long long>& encoded_msg) {
+
+    string msg_file = "Coded_messenger.txt";
+    ifstream fhand(msg_file);
+
+    if(!fhand.is_open()) {
+        cout << "Was not to find the messege in the file!\n";
+        return;
+    }
+    // Ignora a linha
+    string ignore_line;
+    getline(fhand, ignore_line);
+
+    string second_line;
+    getline(fhand, second_line);
+
+    stringstream ss(second_line);
+
+    long long temp_num;
+
+    while (ss >> temp_num) {
+        encoded_msg.push_back(temp_num);
+    }   
+
+    fhand.close();
+}
+
+void rsa_decoder_eq(long long private_key, long long module, vector<long long>& encoded_chars) {
+
+    cout << "message: ";
+    for (long long item : encoded_chars) {
+
+        cout << static_cast<char>(exp_module_operator(item, private_key, module));
+    }
+
 }

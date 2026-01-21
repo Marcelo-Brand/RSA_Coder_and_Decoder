@@ -95,7 +95,7 @@ long long exp_module_operator(const int code, long long exp, long long mod) {
 }
 
 
-void encripter(string frase, long long private_key, long long module, vector<long long>& list_encripted_char) {
+void encripter(string frase, long long key, long long module, vector<long long>& list_encripted_char) {
 
     
     for (int charc = 0; charc < frase.length(); charc++ ) {
@@ -103,7 +103,7 @@ void encripter(string frase, long long private_key, long long module, vector<lon
         // char --> int
         int char_code = static_cast<int>(frase[charc]);
         
-        list_encripted_char.push_back(exp_module_operator(char_code, private_key, module));
+        list_encripted_char.push_back(exp_module_operator(char_code, key, module));
         
     }
 }

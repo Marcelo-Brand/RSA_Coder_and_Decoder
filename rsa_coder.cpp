@@ -10,25 +10,16 @@
 
 using namespace std;
 
-long long totient_of_euler_eq(long long p, long long q);
-long long public_key_eq(long long totient_of_euler);
-long long private_key_eq(long long a, long long b);
-void encripter(string frase, long long private_key, long long totient, vector<long long>& list_encripted_char);
-long long exp_module_operator(int code, long long exp, long long totient);
-
 
 int main() {
 
-    long long p = 67;
-    long long q = 73;
+    long long p = 643;
+    long long q = 997;
     
     long long module= p * q;
     long long totient_of_euler = totient_of_euler_eq(p, q);
     
-
     long long public_key = public_key_eq(totient_of_euler);
-    public_key = 2369;
-    
 
     long long private_key = private_key_eq(public_key, totient_of_euler);
 
@@ -37,7 +28,7 @@ int main() {
     getline(cin, frase);
 
     vector<long long> encripted_chars;
-    encripter(frase, private_key, module, encripted_chars);
+    encripter(frase, public_key, module, encripted_chars);
 
     ofstream arquive_msg("Coded_messenger.txt");
 
