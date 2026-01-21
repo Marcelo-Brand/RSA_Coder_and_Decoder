@@ -29,8 +29,6 @@ int main() {
     long long public_key = public_key_eq(totient_of_euler);
     public_key = 2369;
     
-    
-    
 
     long long private_key = private_key_eq(public_key, totient_of_euler);
 
@@ -44,6 +42,8 @@ int main() {
     ofstream arquive_msg("Coded_messenger.txt");
 
     if (arquive_msg.is_open()) {
+
+        arquive_msg << "(Public_key:" << public_key << ", " << "module:" << module << " )\n" ;
 
         for (int i = 0; i < encripted_chars.size(); i++) {
 
