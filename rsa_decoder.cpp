@@ -5,7 +5,9 @@
 #include <fstream>
 #include <sstream>
 
+
 using namespace std;
+
 
 long long correct_password(string encoded_private_key);
 void get_public_info(long long& public_key, long long& module);
@@ -66,7 +68,7 @@ long long correct_password(string encoded_private_key) {
             return 0;
         }
     }
-
+    cout << "\n" << "private key: " << private_key << "\n";
     return private_key;
 }
 
@@ -127,5 +129,4 @@ void rsa_decoder_eq(long long private_key, long long module, vector<long long>& 
 
         cout << static_cast<char>(exp_module_operator(item, private_key, module));
     }
-
 }

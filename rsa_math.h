@@ -112,30 +112,17 @@ string xor_encripter(string password, string private_key) {
 
     string encripted_word = "";
     
-    
-        
-    for (int i = 0; i < password.length() && i < private_key.length() ; i++) {
+    for (int i = 0; i < private_key.length() ; i++) {
 
-        char password_char = password[i % password.size()];
+        char key_char = private_key[i];
 
-        password_char = private_key[i] ^ password_char;
+        char pw_char = password[i % password.size()];
 
-        encripted_word += password_char;
+        encripted_word += (key_char ^ pw_char);
     }
     
-    // else {
-
-    //     for (int i = 0; i < password.length(); i++) {
-
-    //         char privk_char = private_key[i % private_key.length()];
-
-
-    //     }
-    // }
-
     return encripted_word;
 }
-
 
 
 #endif
