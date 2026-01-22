@@ -34,7 +34,8 @@
 *.exe
 *.out
 *.app
-
+*.txt
+basic/
 ### VisualStudioCode ###
 .vscode/*
 !.vscode/settings.json
